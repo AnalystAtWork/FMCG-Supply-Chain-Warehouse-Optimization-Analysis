@@ -2,7 +2,7 @@
 /*
 ===============================================================================
 Purpose:
-    Create a stored procedure to load raw FMCG data into the Bronze Layer.
+    Create a stored procedure to load raw warehouse data into the Bronze Layer.
 
     The procedure truncates the existing Bronze table, imports fresh data
     from the source CSV file using BULK INSERT, and calculates the total
@@ -23,13 +23,13 @@ BEGIN
     -- Capture the start time of the loading process.
     SET @start_time = GETDATE();
 
-    PRINT '>> Truncating Table: bronze.FMCG_data';
+    PRINT '>> Truncating Table: 'bronze.warehouse_info';
 
-    TRUNCATE TABLE bronze.FMCG_data;
+    TRUNCATE TABLE bronze.warehouse_info;
 
-    PRINT '>> Inserting Data Into: bronze.FMCG_data';
+    PRINT '>> Inserting Data Into: 'bronze.warehouse_info';
 
-    BULK INSERT bronze.FMCG_data
+    BULK INSERT bronze.warehouse_info
     FROM 'C:\Users\admin\Downloads\archive\FMCG_data.csv'
     WITH
     (

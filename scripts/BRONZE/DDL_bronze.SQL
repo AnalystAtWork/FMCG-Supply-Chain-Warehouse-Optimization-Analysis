@@ -15,9 +15,9 @@ Purpose:
 
 -- Drop the existing table to allow a fresh raw data load.
 IF OBJECT_ID('bronze.FMCG_data', 'U') IS NOT NULL
-    DROP TABLE bronze.FMCG_data;
+    DROP TABLE bronze.warehouse_info;
 
-CREATE TABLE bronze.FMCG_data
+CREATE TABLE bronze.warehouse_info
 (
     Ware_house_ID                    VARCHAR(MAX),
     WH_Manager_ID                    VARCHAR(MAX),
